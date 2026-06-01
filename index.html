@@ -3,332 +3,376 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>跨文化端午節慶典與知識網</title>
+    <title>慢吞吞龍舟與世界粽子大冒險！</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入可愛的 Google 圓潤字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        /* Custom font smoothing and general print/paged media compatibility styling */
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
+            font-family: 'Noto Sans TC', sans-serif;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
         }
-        .tab-content {
-            display: none;
-        }
-        .tab-content.active {
-            display: block;
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: popIn 0.4s ease-out; }
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
         }
     </style>
 </head>
-<body class="bg-stone-50 text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="bg-amber-50/60 text-slate-700 min-h-screen flex flex-col">
 
-    <!-- Header Section -->
-    <header class="bg-gradient-to-r from-emerald-800 to-teal-700 text-white shadow-md">
-        <div class="max-w-6xl mx-auto px-6 py-8 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
-            <div>
-                <h1 class="text-3xl font-extrabold tracking-tight md:text-4xl">五月五，慶端午</h1>
-                <p class="text-emerald-100 mt-2 text-sm md:text-base">探索 9 個地區的端午習俗、在地美食與 Kahoot! 互動課堂</p>
-            </div>
-            <a href="#kahoot-section" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-6 py-3 rounded-full shadow-lg transition duration-200 transform hover:scale-105 text-sm md:text-base">
-                🚀 進入 Kahoot! 課堂遊戲
-            </a>
+    <!-- 可愛大標題 -->
+    <header class="bg-gradient-to-b from-emerald-400 to-teal-500 text-white shadow-xl rounded-b-[40px] pt-8 pb-10 text-center relative overflow-hidden">
+        <!-- 裝飾小雲朵 -->
+        <div class="absolute top-4 left-4 text-3xl opacity-30 animate-pulse">☁️</div>
+        <div class="absolute top-8 right-12 text-4xl opacity-40">🎈</div>
+        
+        <div class="max-w-5xl mx-auto px-6">
+            <h1 class="text-3xl md:text-5xl font-black tracking-wider drop-shadow-md flex items-center justify-center gap-2">
+                🚣‍♂️ 慢吞吞龍舟與世界粽子大冒險！
+            </h1>
+            <p class="text-emerald-50 mt-3 font-bold text-sm md:text-lg tracking-wide bg-teal-600/30 inline-block px-4 py-1 rounded-full">
+                點點看不同國家，找出藏在裡面的 Kahoot! 寶藏密碼吧！✨
+            </p>
         </div>
     </header>
 
-    <!-- Main Content Container -->
+    <!-- 主內容區 -->
     <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
         
-        <!-- Instructional Guidance Box -->
-        <div class="bg-emerald-50 border-l-4 border-emerald-600 p-4 rounded-r-lg mb-8 shadow-sm">
-            <h3 class="font-bold text-emerald-900 flex items-center gap-2">
-                💡 學生網頁尋寶任務說明
+        <!-- 老師的尋寶密令箱 -->
+        <div class="bg-pink-100 border-4 border-dashed border-pink-400 p-5 rounded-3xl mb-8 shadow-sm relative">
+            <span class="absolute -top-4 -right-3 text-3xl rotate-12">📢</span>
+            <h3 class="font-black text-pink-700 text-lg flex items-center gap-2">
+                ⭐ 小朋友的尋寶秘密基地！
             </h3>
-            <p class="text-emerald-800 text-sm mt-1">
-                請點擊下方的國家頁籤切換內容，仔細閱讀各國獨特的習俗活動與特色美食。完成閱讀後，請點擊最下方的按鈕加入全班的 Kahoot! 終極知識對決，看看誰才是真正的「端午知識王」！
+            <p class="text-pink-900 text-sm md:text-base font-medium mt-1">
+                這裡藏著 9 個地方的奇妙端午節故事！動動小手指點擊下方的可愛按鈕，仔細看一看他們在端午節會玩什麼遊戲、吃什麼超級美食？看完後，最下方有超刺激的 Kahoot! 擂台賽在等你喔！🥳
             </p>
         </div>
 
-        <!-- Country Selection Tabs Grid -->
-        <div class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-2 mb-6">
-            <button onclick="switchTab('tw')" id="btn-tw" class="tab-btn py-3 px-2 rounded-lg font-bold text-sm transition duration-150 text-center shadow-sm bg-emerald-700 text-white border-b-4 border-emerald-900">台灣</button>
-            <button onclick="switchTab('cn')" id="btn-cn" class="tab-btn py-3 px-2 rounded-lg font-bold text-sm transition duration-150 text-center shadow-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">中國大陸</button>
-            <button onclick="switchTab('hk')" id="btn-hk" class="tab-btn py-3 px-2 rounded-lg font-bold text-sm transition duration-150 text-center shadow-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">香港</button>
-            <button onclick="switchTab('mo')" id="btn-mo" class="tab-btn py-3 px-2 rounded-lg font-bold text-sm transition duration-150 text-center shadow-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">澳門</button>
-            <button onclick="switchTab('sg')" id="btn-sg" class="tab-btn py-3 px-2 rounded-lg font-bold text-sm transition duration-150 text-center shadow-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">新加坡</button>
-            <button onclick="switchTab('my')" id="btn-my" class="tab-btn py-3 px-2 rounded-lg font-bold text-sm transition duration-150 text-center shadow-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">馬來西亞</button>
-            <button onclick="switchTab('jp')" id="btn-jp" class="tab-btn py-3 px-2 rounded-lg font-bold text-sm transition duration-150 text-center shadow-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">日本</button>
-            <button onclick="switchTab('kr')" id="btn-kr" class="tab-btn py-3 px-2 rounded-lg font-bold text-sm transition duration-150 text-center shadow-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">韓國</button>
-            <button onclick="switchTab('vn')" id="btn-vn" class="tab-btn py-3 px-2 rounded-lg font-bold text-sm transition duration-150 text-center shadow-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">越南</button>
+        <!-- 繽紛果凍按鈕列 -->
+        <div class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-3 mb-8">
+            <!-- 台灣 -->
+            <button onclick="switchTab('tw')" id="btn-tw" class="tab-btn py-3 px-1 rounded-2xl font-black text-base transition-all duration-200 transform hover:-translate-y-1 shadow-md bg-emerald-500 text-white scale-105 border-b-4 border-emerald-700">🇹🇼 台灣</button>
+            <!-- 中國 -->
+            <button onclick="switchTab('cn')" id="btn-cn" class="tab-btn py-3 px-1 rounded-2xl font-black text-base transition-all duration-200 transform hover:-translate-y-1 shadow-md bg-white text-slate-600 border border-slate-200 hover:bg-amber-100">🇨🇳 中國</button>
+            <!-- 香港 -->
+            <button onclick="switchTab('hk')" id="btn-hk" class="tab-btn py-3 px-1 rounded-2xl font-black text-base transition-all duration-200 transform hover:-translate-y-1 shadow-md bg-white text-slate-600 border border-slate-200 hover:bg-amber-100">🇭🇰 香港</button>
+            <!-- 澳門 -->
+            <button onclick="switchTab('mo')" id="btn-mo" class="tab-btn py-3 px-1 rounded-2xl font-black text-base transition-all duration-200 transform hover:-translate-y-1 shadow-md bg-white text-slate-600 border border-slate-200 hover:bg-amber-100">🇲🇴 澳門</button>
+            <!-- 新加坡 -->
+            <button onclick="switchTab('sg')" id="btn-sg" class="tab-btn py-3 px-1 rounded-2xl font-black text-base transition-all duration-200 transform hover:-translate-y-1 shadow-md bg-white text-slate-600 border border-slate-200 hover:bg-amber-100">🇸🇬 新加坡</button>
+            <!-- 馬來西亞 -->
+            <button onclick="switchTab('my')" id="btn-my" class="tab-btn py-3 px-1 rounded-2xl font-black text-base transition-all duration-200 transform hover:-translate-y-1 shadow-md bg-white text-slate-600 border border-slate-200 hover:bg-amber-100">🇲🇾 馬來</button>
+            <!-- 日本 -->
+            <button onclick="switchTab('jp')" id="btn-jp" class="tab-btn py-3 px-1 rounded-2xl font-black text-base transition-all duration-200 transform hover:-translate-y-1 shadow-md bg-white text-slate-600 border border-slate-200 hover:bg-amber-100">🇯🇵 日本</button>
+            <!-- 韓國 -->
+            <button onclick="switchTab('kr')" id="btn-kr" class="tab-btn py-3 px-1 rounded-2xl font-black text-base transition-all duration-200 transform hover:-translate-y-1 shadow-md bg-white text-slate-600 border border-slate-200 hover:bg-amber-100">🇰🇷 韓國</button>
+            <!-- 越南 -->
+            <button onclick="switchTab('vn')" id="btn-vn" class="tab-btn py-3 px-1 rounded-2xl font-black text-base transition-all duration-200 transform hover:-translate-y-1 shadow-md bg-white text-slate-600 border border-slate-200 hover:bg-amber-100">🇻🇳 越南</button>
         </div>
 
-        <!-- Dynamic Content Display Cards -->
-        <div class="bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden min-h-[400px]">
+        <!-- 故事繪本大卡片 -->
+        <div class="bg-white rounded-[35px] shadow-xl border-4 border-teal-500/20 p-6 md:p-10 min-h-[450px] relative">
+            <div class="absolute bottom-2 right-4 text-5xl opacity-10 pointer-events-none">🌿</div>
             
             <!-- 1. TAIWAN -->
-            <div id="content-tw" class="tab-content active p-6 md:p-8">
-                <div class="flex items-center gap-3 border-b pb-4 mb-6">
-                    <span class="text-4xl">🇹🇼</span>
+            <div id="content-tw" class="tab-content active">
+                <div class="flex items-center gap-3 border-b-4 border-amber-200 pb-4 mb-6">
+                    <span class="text-4xl md:text-5xl">🇹🇼</span>
                     <div>
-                        <h2 class="text-2xl font-bold text-slate-900">台灣 (Taiwan)</h2>
-                        <p class="text-slate-500 text-sm">核心精神：驅邪避穢、龍舟競渡、南北粽文化</p>
+                        <h2 class="text-2xl md:text-3xl font-black text-teal-800">台灣的故事</h2>
+                        <p class="text-amber-600 font-bold text-xs md:text-sm">好玩的立蛋與香噴噴的戰南北肉粽！</p>
                     </div>
                 </div>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="space-y-4">
-                        <h4 class="font-bold text-emerald-800 text-lg flex items-center gap-2">🚣‍♂️ 傳統與習俗活動</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>划龍舟：</strong> 全台各地舉辦大型龍舟競賽，兼具體育競技與祭祀意涵。</li>
-                            <li><strong>正午立蛋：</strong> 傳說端午節正午陽氣最旺，若成功將雞蛋立起，能帶來一整年的好運。</li>
-                            <li><strong>插艾草與菖蒲：</strong> 家家戶戶門前懸掛艾草與菖蒲，用以驅蚊避邪。</li>
-                            <li><strong>接午時水：</strong> 採集正午的泉水或自來水，民間深信此水具有除穢、招財與長期保存不壞的奇效。</li>
-                            <li><strong>配戴香包：</strong> 隨身佩戴，以達到驅蟲防蚊、芳香辟穢、提神醒腦與祈福避邪的功效。</li>
+                <div class="grid md:grid-cols-3 gap-8 items-start">
+                    <!-- 習俗 -->
+                    <div class="bg-sky-50 p-5 rounded-2xl border-2 border-sky-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-sky-800 text-lg flex items-center gap-2">🚣‍♂️ 熱鬧好玩的活動</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🎯 <strong class="text-sky-900">划龍舟：</strong> 咚咚咚！大家一起在水上合力划木舟比賽！</li>
+                            <li>🥚 <strong class="text-sky-900">中午立蛋：</strong> 到了中午12點，聽說把雞蛋立起來的人會幸運一整年！</li>
+                            <li>🌿 <strong class="text-sky-900">掛艾草：</strong> 在門口插上綠綠的艾草，小蚊子和瞌睡蟲都不敢來。</li>
+                            <li>💧 <strong class="text-sky-900">神奇午時水：</strong> 端午節中午是一年中陽氣最盛的時刻，取出的水具有「純陽水」之稱，民間常將其用於避邪、除穢、淨身及招財轉運。！</li>
+                            <li>🌿 <strong class="text-sky-900">戴香包：</strong> 主要用來防蚊驅蟲、避邪祈福。</li>
                         </ul>
                     </div>
-                    <div class="space-y-4">
-                        <h4 class="font-bold text-amber-700 text-lg flex items-center gap-2">🍙 節令美食</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>經典戰南北粽：</strong> 
-                                <span class="block text-sm text-slate-600 mt-1">・北部粽：米先與醬汁炒至半熟再包入竹葉蒸熟，粒粒分明，香氣濃郁似油飯。</span>
-                                <span class="block text-sm text-slate-600">・南部粽：生米直接包裹餡料後放入大鍋水煮，口感軟糯黏Q，常搭配花生粉與醬油膏。</span>
+                    <!-- 美食 -->
+                    <div class="bg-emerald-50 p-5 rounded-2xl border-2 border-emerald-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-emerald-800 text-lg flex items-center gap-2">🍙 肚子咕嚕嚕美食</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🪔 <strong class="text-emerald-900">南北大戰粽：</strong> 
+                                <span class="block text-xs bg-white/80 p-1.5 rounded-lg mt-1 text-slate-600">・北部粽：米先炒得香噴噴再去蒸，一粒一粒像油飯。</span>
+                                <span class="block text-xs bg-white/80 p-1.5 rounded-lg mt-1 text-slate-600">・南部粽：生糯米包好後放進大鍋水煮，黏黏軟軟好滋味！</span>
                             </li>
-                            <li><strong>鹼粽：</strong> 糯米加入鹼粉製成，呈現黃色半透明膠狀，冰鎮後沾砂糖或蜂蜜，清涼消暑。</li>
-                            <li><strong>長壽茄子與菜豆：</strong> 民間俗諺「食茄吃到會搖，食豆吃到老老」，為端午祈求長壽的在地飲食。</li>
+                            <li>🍯 <strong class="text-emerald-900">甜甜鹼粽：</strong> 黃黃透明的果凍粽子，冰過後沾蜂蜜或砂糖超好吃！</li>
+                            <li>🍆 <strong class="text-emerald-900">長壽茄子菜豆：</strong> 老一輩說端午吃茄子和菜豆，身體會健康長壽喔。</li>
                         </ul>
+                    </div>
+                    <!-- 照片專區 -->
+                    <div class="space-y-4">
+                        <h4 class="font-black text-pink-600 text-lg flex items-center gap-2">📸 端午相簿</h4>
+                        <div class="bg-slate-100 border-8 border-white shadow-lg rounded-xl rotate-2 p-2 text-center text-xs font-bold text-slate-500">
+                            <!-- 💡 老師：請把下面的 src="網址" 改成真正的圖片網址喔！ -->
+                            <img src="https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=400&q=80" alt="台灣龍舟" class="w-full h-40 object-cover rounded-lg mb-2">
+                            熱鬧的划龍舟比賽！
+                        </div>
+                        <div class="bg-slate-100 border-8 border-white shadow-lg rounded-xl -rotate-2 p-2 text-center text-xs font-bold text-slate-500">
+                            <img src="https://images.unsplash.com/photo-1627844718626-4a6b963bfac7?auto=format&fit=crop&w=400&q=80" alt="粽子" class="w-full h-40 object-cover rounded-lg mb-2">
+                            好吃的美味肉粽！
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- 2. CHINA -->
-            <div id="content-cn" class="tab-content p-6 md:p-8">
-                <div class="flex items-center gap-3 border-b pb-4 mb-6">
-                    <span class="text-4xl">🇨🇳</span>
+            <div id="content-cn" class="tab-content">
+                <div class="flex items-center gap-3 border-b-4 border-amber-200 pb-4 mb-6">
+                    <span class="text-4xl md:text-5xl">🇨🇳</span>
                     <div>
-                        <h2 class="text-2xl font-bold text-slate-900">中國大陸 (China)</h2>
-                        <p class="text-slate-500 text-sm">核心精神：南北甜鹹大對決、江浙五黃驅毒</p>
+                        <h2 class="text-2xl md:text-3xl font-black text-teal-800">中國大陸的故事</h2>
+                        <p class="text-amber-600 font-bold text-xs md:text-sm">手腕上的五彩線，與甜甜紅棗粽、鹹鹹鮮肉粽！</p>
                     </div>
                 </div>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="space-y-4">
-                        <h4 class="font-bold text-emerald-800 text-lg flex items-center gap-2">🚣‍♂️ 傳統與習俗活動</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>賽龍舟與掛艾草：</strong> 歷史悠久的傳統，南方水鄉尤為盛行。</li>
-                            <li><strong>拴五彩繩（長命縷）：</strong> 北方盛行在手腕或腳踝繫上五彩絲線，傳說可避災除病，需等第一場夏雨時剪斷扔進雨水中。</li>
-                            <li><strong>多元歷史祭祀：</strong> 習俗不只紀念屈原，江浙一帶部分地區傳統上主要紀念伍子胥或孝女曹娥。</li>
+                <div class="grid md:grid-cols-3 gap-8 items-start">
+                    <div class="bg-sky-50 p-5 rounded-2xl border-2 border-sky-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-sky-800 text-lg flex items-center gap-2">🚣‍♂️ 熱鬧好玩的活動</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🌈 <strong class="text-sky-900">漂亮五彩繩：</strong> 小朋友手腕上會綁上五條漂亮顏色的絲線，聽說能趕走生病，直到下第一場大夏雨才能剪掉喔！</li>
+                            <li>🐲 <strong class="text-sky-900">水鄉賽龍舟：</strong> 在江南有好多小河的地方，划龍舟非常盛行！</li>
+                        </ul>
+                    </div>
+                    <div class="bg-emerald-50 p-5 rounded-2xl border-2 border-emerald-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-emerald-800 text-lg flex items-center gap-2">🍙 肚子咕嚕嚕美食</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🍬 <strong class="text-emerald-900">甜鹹大粽子：</strong> 北方的人喜歡吃甜甜的紅棗豆沙粽沾白糖；南方的人喜歡吃包大塊豬肉和蛋黃的鹹肉粽。</li>
+                            <li>💛 <strong class="text-emerald-900">黃黃大餐：</strong> 大家會吃黃魚、黃瓜、鹹鴨蛋黃等五種黃色的食物來幫肚子「排毒」！</li>
                         </ul>
                     </div>
                     <div class="space-y-4">
-                        <h4 class="font-bold text-amber-700 text-lg flex items-center gap-2">🍙 節令美食</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>甜鹹粽子大爭之：</strong> 
-                                <span class="block text-sm text-slate-600 mt-1">・北方偏愛「甜粽」：多包紅棗、豆沙，吃時沾白糖。</span>
-                                <span class="block text-sm text-slate-600">・南方偏愛「鹹粽」：內餡多為鮮肉、蛋黃、火腿，層次豐富。</span>
-                            </li>
-                            <li><strong>江南「五黃」避邪：</strong> 江浙一帶當天必吃黃魚、黃瓜、黃鱔、鹹鴨蛋黃與雄黃酒（或雄黃豆），藉由黃色食物化解體內毒氣。</li>
-                            <li><strong>艾葉煮雞蛋：</strong> 北方部分地區習慣用艾葉或中藥煮雞蛋，作為早餐食用以保健康。</li>
-                        </ul>
+                        <h4 class="font-black text-pink-600 text-lg flex items-center gap-2">📸 端午相簿</h4>
+                        <div class="bg-slate-100 border-8 border-white shadow-lg rounded-xl rotate-1 p-2 text-center text-xs font-bold text-slate-500">
+                            <img src="https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=400&q=80" alt="甜肉粽" class="w-full h-40 object-cover rounded-lg mb-2">
+                            沾白糖吃的甜蜜蜜甜粽！
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- 3. HONG KONG -->
-            <div id="content-hk" class="tab-content p-6 md:p-8">
-                <div class="flex items-center gap-3 border-b pb-4 mb-6">
-                    <span class="text-4xl">🇭🇰</span>
+            <div id="content-hk" class="tab-content">
+                <div class="flex items-center gap-3 border-b-4 border-amber-200 pb-4 mb-6">
+                    <span class="text-4xl md:text-5xl">🇭🇰</span>
                     <div>
-                        <h2 class="text-2xl font-bold text-slate-900">香港 (Hong Kong)</h2>
-                        <p class="text-slate-500 text-sm">核心精神：國際龍舟盛事、圍村游龍舟水</p>
+                        <h2 class="text-2xl md:text-3xl font-black text-teal-800">香港的故事</h2>
+                        <p class="text-amber-600 font-bold text-xs md:text-sm">跳進海裡游龍舟水，吃比臉還要大的巨無霸粽子！</p>
                     </div>
                 </div>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="space-y-4">
-                        <h4 class="font-bold text-emerald-800 text-lg flex items-center gap-2">🚣‍♂️ 傳統與習俗活動</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>香港國際龍舟邀請賽：</strong> 每年在維多利亞港或赤柱舉行，吸引全球頂尖隊伍，兼具嘉年華與國際賽事規模。</li>
-                            <li><strong>遊龍舟水：</strong> 傳統圍村與市民習慣在端午當天到海灘或龍舟划過的水域游泳，民間相信「龍舟水」能洗除霉運、帶來好運與健康。</li>
+                <div class="grid md:grid-cols-3 gap-8 items-start">
+                    <div class="bg-sky-50 p-5 rounded-2xl border-2 border-sky-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-sky-800 text-lg flex items-center gap-2">🚣‍♂️ 熱鬧好玩的活動</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🏊‍♂️ <strong class="text-sky-900">游龍舟水：</strong> 端午節這天要跟爸爸媽媽去海邊游泳！因為划過龍舟的水非常吉利，洗一洗全身不生病！</li>
+                            <li>全球大賽：世界各國厲害的划龍舟高手都會聚在香港的大海比賽，非常熱鬧。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-emerald-50 p-5 rounded-2xl border-2 border-emerald-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-emerald-800 text-lg flex items-center gap-2">🍙 肚子咕嚕嚕美食</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🦖 <strong class="text-emerald-900">大怪獸裹蒸粽：</strong> 這是一種巨無霸粽子！用荷葉包得像一個大枕頭，裡面有滿滿的綠豆仁、香菇和肥肥乾貝。</li>
                         </ul>
                     </div>
                     <div class="space-y-4">
-                        <h4 class="font-bold text-amber-700 text-lg flex items-center gap-2">🍙 節令美食</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>廣式裹蒸粽：</strong> 體積巨大、分量十足。使用荷葉與竹葉雙層包裹，內餡包含綠豆仁、肥美五花肉、鹹蛋黃、冬菇及干貝，口感綿密細緻。</li>
-                            <li><strong>廣式鹼水粽：</strong> 體積較小，多內嵌紅豆沙，或是不加餡料，專門用來沾砂糖、果糖或煉乳享用。</li>
-                        </ul>
+                        <h4 class="font-black text-pink-600 text-lg flex items-center gap-2">📸 端午相簿</h4>
+                        <div class="bg-slate-100 border-8 border-white shadow-lg rounded-xl -rotate-2 p-2 text-center text-xs font-bold text-slate-500">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80" alt="海灘" class="w-full h-40 object-cover rounded-lg mb-2">
+                            好玩的游龍舟水海灘！
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- 4. MACAU -->
-            <div id="content-mo" class="tab-content p-6 md:p-8">
-                <div class="flex items-center gap-3 border-b pb-4 mb-6">
-                    <span class="text-4xl">🇲🇴</span>
+            <div id="content-mo" class="tab-content">
+                <div class="flex items-center gap-3 border-b-4 border-amber-200 pb-4 mb-6">
+                    <span class="text-4xl md:text-5xl">🇲🇴</span>
                     <div>
-                        <h2 class="text-2xl font-bold text-slate-900">澳門 (Macau)</h2>
-                        <p class="text-slate-500 text-sm">核心精神：中西文化交融、南灣湖國際龍舟賽</p>
+                        <h2 class="text-2xl md:text-3xl font-black text-teal-800">澳門的故事</h2>
+                        <p class="text-amber-600 font-bold text-xs md:text-sm">外國朋友也瘋狂的南灣湖龍舟嘉年華！</p>
                     </div>
                 </div>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="space-y-4">
-                        <h4 class="font-bold text-emerald-800 text-lg flex items-center gap-2">🚣‍♂️ 傳統與習俗活動</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>澳門國際龍舟賽：</strong> 於南灣湖水上活動中心盛大舉行。除了傳統龍舟，還特別融入土生葡人社群與西方隊伍的參與，現場常伴隨異國風情表演。</li>
-                            <li><strong>傳統祭祀儀式：</strong> 在地漁民和廟宇會前往媽閣廟等傳統神廟進香祈福。</li>
+                <div class="grid md:grid-cols-3 gap-8 items-start">
+                    <div class="bg-sky-50 p-5 rounded-2xl border-2 border-sky-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-sky-800 text-lg flex items-center gap-2">🚣‍♂️ 熱鬧好玩的活動</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🎭 <strong class="text-sky-900">湖畔大派對：</strong> 在漂亮的南灣湖辦比賽，除了划船，還會有外國樂隊與好玩的木偶表演。</li>
                         </ul>
                     </div>
-                    <div class="space-y-4">
-                        <h4 class="font-bold text-amber-700 text-lg flex items-center gap-2">🍙 節令美食</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>經典蘆兜粽與裹蒸粽：</strong> 受到廣東中山傳統移民影響，澳門市面常見用「蘆兜葉」包裹長筒狀的蘆兜粽，別具草本清香。</li>
-                            <li><strong>土生葡人融合風味：</strong> 部分土生葡人家庭會在端午期間，嘗試在傳統中式糯米粽內加入葡式香腸或西方香料，展現獨特的舌尖交融。</li>
+                    <div class="bg-emerald-50 p-5 rounded-2xl border-2 border-emerald-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-emerald-800 text-lg flex items-center gap-2">🍙 肚子咕嚕嚕美食</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🎋 <strong class="text-emerald-900">長筒型蘆兜粽：</strong> 用特別的蘆兜葉包成一長條，有草本清香！</li>
+                            <li>🍕 <strong class="text-emerald-900">神奇西洋粽：</strong> 有些人家會在粽子裡偷偷包進葡萄牙香腸，吃起來像披薩粽！</li>
                         </ul>
                     </div>
                 </div>
             </div>
 
             <!-- 5. SINGAPORE -->
-            <div id="content-sg" class="tab-content p-6 md:p-8">
-                <div class="flex items-center gap-3 border-b pb-4 mb-6">
-                    <span class="text-4xl">🇸🇬</span>
+            <div id="content-sg" class="tab-content">
+                <div class="flex items-center gap-3 border-b-4 border-amber-200 pb-4 mb-6">
+                    <span class="text-4xl md:text-5xl">🇸🇬</span>
                     <div>
-                        <h2 class="text-2xl font-bold text-slate-900">新加坡 (Singapore)</h2>
-                        <p class="text-slate-500 text-sm">核心精神：南洋多元種族包容、浪漫藍色娘惹粽</p>
+                        <h2 class="text-2xl md:text-3xl font-black text-teal-800">新加坡的故事</h2>
+                        <p class="text-amber-600 font-bold text-xs md:text-sm">最浪漫的藍白色「娘惹粽」！</p>
                     </div>
                 </div>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="space-y-4">
-                        <h4 class="font-bold text-emerald-800 text-lg flex items-center gap-2">🚣‍♂️ 傳統與習俗活動</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>新加坡國際龍舟賽：</strong> 在濱海灣等現代化水域舉辦，成為吸引多元種族共同觀賞、參賽的國家級體育盛事。</li>
-                            <li><strong>牛車水端午市集：</strong> 唐人街一帶會舉辦熱鬧的包粽比賽、文創攤位與香包製作體驗，傳承華人傳統。</li>
+                <div class="grid md:grid-cols-3 gap-8 items-start">
+                    <div class="bg-sky-50 p-5 rounded-2xl border-2 border-sky-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-sky-800 text-lg flex items-center gap-2">🚣‍♂️ 熱鬧好玩的活動</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🎪 <strong class="text-sky-900">牛車水包粽賽：</strong> 唐人街一到端午就會舉辦大型比賽，看誰包的粽子最美、最快！</li>
+                        </ul>
+                    </div>
+                    <div class="bg-emerald-50 p-5 rounded-2xl border-2 border-emerald-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-emerald-800 text-lg flex items-center gap-2">🍙 肚子咕嚕嚕美食</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🦋 <strong class="text-emerald-900">藍色娘惹粽：</strong> 這是用神奇的「蝶豆花」把糯米染成超夢幻的藍白色！裡面包了炒肉碎、香香的班蘭葉，還有甜甜的冬瓜糖，味道甜甜鹹鹹！</li>
                         </ul>
                     </div>
                     <div class="space-y-4">
-                        <h4 class="font-bold text-amber-700 text-lg flex items-center gap-2">🍙 節令美食</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>明星之作——娘惹粽 (Nyonya Chang)：</strong> 
-                                <span class="block text-sm text-slate-600 mt-1">・華人與馬來文化交織的經典美食。</span>
-                                <span class="block text-sm text-slate-600">・外觀亮點：利用天然「蝶豆花」將部分糯米染成浪漫的藍色，與白糯米交錯。</span>
-                                <span class="block text-sm text-slate-600">・獨特調味：內餡使用豬肉碎與冬瓜糖，並加入靈魂香料「芫荽粉（香菜籽粉）」與班蘭葉一同包裹，滋味甜中帶鹹，香氣迷人。</span>
-                            </li>
-                        </ul>
+                        <h4 class="font-black text-pink-600 text-lg flex items-center gap-2">📸 端午相簿</h4>
+                        <div class="bg-slate-100 border-8 border-white shadow-lg rounded-xl rotate-3 p-2 text-center text-xs font-bold text-slate-500">
+                            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" alt="藍色水" class="w-full h-40 object-cover rounded-lg mb-2">
+                            像天空一樣藍的蝶豆花飯！
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- 6. MALAYSIA -->
-            <div id="content-my" class="tab-content p-6 md:p-8">
-                <div class="flex items-center gap-3 border-b pb-4 mb-6">
-                    <span class="text-4xl">🇲🇾</span>
+            <div id="content-my" class="tab-content">
+                <div class="flex items-center gap-3 border-b-4 border-amber-200 pb-4 mb-6">
+                    <span class="text-4xl md:text-5xl">🇲🇾</span>
                     <div>
-                        <h2 class="text-2xl font-bold text-slate-900">馬來西亞 (Malaysia)</h2>
-                        <p class="text-slate-500 text-sm">核心精神：華社鄉情凝聚、深色福建粽與水晶粽</p>
+                        <h2 class="text-2xl font-bold text-slate-900 text-teal-800">馬來西亞的故事</h2>
+                        <p class="text-amber-600 font-bold text-xs md:text-sm">黑麻麻卻超好吃的福建大肉粽！</p>
                     </div>
                 </div>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="space-y-4">
-                        <h4 class="font-bold text-emerald-800 text-lg flex items-center gap-2">🚣‍♂️ 傳統與習俗活動</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>華社龍舟競渡：</strong> 在檳城、吉隆坡等華人聚集地，各會館、社團會自主發起大型龍舟賽與包粽推廣活動。</li>
-                            <li><strong>世代相傳的家庭習俗：</strong> 許多老一輩華人家庭在端午當天依然保留佩戴手工香包、正午取午時水除穢的傳統。</li>
+                <div class="grid md:grid-cols-3 gap-8 items-start">
+                    <div class="bg-sky-50 p-5 rounded-2xl border-2 border-sky-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-sky-800 text-lg flex items-center gap-2">🚣‍♂️ 熱鬧好玩的活動</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🎒 <strong class="text-sky-900">戴上手工香包：</strong> 阿嬤會用針線縫製香香的小香包，掛在小朋友脖子上保佑平安。</li>
                         </ul>
                     </div>
-                    <div class="space-y-4">
-                        <h4 class="font-bold text-amber-700 text-lg flex items-center gap-2">🍙 節令美食</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>南洋娘惹粽：</strong> 與新加坡相似，是當地極受追捧的精緻傳統點心。</li>
-                            <li><strong>經典黑醬油福建粽：</strong> 受祖籍福建的移民影響，馬來西亞的福建肉粽顏色較深，因為在炒米時加入了當地特產的黑醬油，內餡包含香菇、栗子、鹹蛋黃與爆香過的三層肉。</li>
-                            <li><strong>新潮水晶粽：</strong> 近年深受年輕世代喜愛的冰涼外皮透明小粽，內包紅豆、紫薯或黑芝麻，賣相精緻。</li>
+                    <div class="bg-emerald-50 p-5 rounded-2xl border-2 border-emerald-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-emerald-800 text-lg flex items-center gap-2">🍙 肚子咕嚕嚕美食</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🍳 <strong class="text-emerald-900">醬油福建粽：</strong> 這裡的粽子加了黑醬油，雖然黑黑的，但裡面包著香菇、栗子和香噴噴的五花肉，香氣撲鼻！</li>
+                            <li>💎 <strong class="text-emerald-900">透明外皮水晶粽：</strong> 冰冰涼涼、像水晶果凍一樣的小粽子。</li>
                         </ul>
                     </div>
                 </div>
             </div>
 
             <!-- 7. JAPAN -->
-            <div id="content-jp" class="tab-content p-6 md:p-8">
-                <div class="flex items-center gap-3 border-b pb-4 mb-6">
-                    <span class="text-4xl">🇯🇵</span>
+            <div id="content-jp" class="tab-content">
+                <div class="flex items-center gap-3 border-b-4 border-amber-200 pb-4 mb-6">
+                    <span class="text-4xl md:text-5xl">🇯🇵</span>
                     <div>
-                        <h2 class="text-2xl font-bold text-slate-900">日本 (Japan) <span class="text-sm bg-red-100 text-red-800 py-1 px-2 rounded-full ml-2">💡 節日亮點</span></h2>
-                        <p class="text-slate-500 text-sm">注意：明治維新後改為西曆 5月5日，並演變為「兒童節／男孩節」</p>
+                        <h2 class="text-2xl md:text-3xl font-black text-teal-800">日本的故事 <span class="text-xs bg-red-400 text-white font-extrabold py-1 px-3 rounded-full ml-2">🎏 男孩大節日</span></h2>
+                        <p class="text-amber-600 font-bold text-xs md:text-sm">天空中飛翔的鯉魚旗，與不落葉的幸運柏餅！</p>
                     </div>
                 </div>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="space-y-4">
-                        <h4 class="font-bold text-emerald-800 text-lg flex items-center gap-2">🚣‍♂️ 傳統與習俗活動</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>懸掛鯉魚旗：</strong> 這天也是日本的「男孩節」家中有男孩的家庭會在戶外掛起巨大的五彩鯉魚旗，寓意「鯉躍龍門」，祝福孩子健康成長。</li>
-                            <li><strong>裝飾五月人形：</strong> 屋內客廳會擺設迷你武士盔甲、頭盔（鎧甲兜）或鍾馗神像，象徵尚武精神與保護孩童。</li>
-                            <li><strong>菖蒲浴 (Shobu-yu)：</strong> 將菖蒲葉放入熱水中泡澡。因菖蒲音同「尚武」，自古被認為能驅邪除病、強身健體。</li>
+                <div class="grid md:grid-cols-3 gap-8 items-start">
+                    <div class="bg-sky-50 p-5 rounded-2xl border-2 border-sky-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-sky-800 text-lg flex items-center gap-2">🚣‍♂️ 熱鬧好玩的活動</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🎏 <strong class="text-sky-900">高掛鯉魚旗：</strong> 家門口會掛起大大的繽紛鯉魚布條，讓它在風中飛舞，希望小男孩像大鯉魚一樣勇敢長大！</li>
+                            <li>🥷 <strong class="text-sky-900">擺放武士盔甲：</strong> 在家裡擺設帥氣的武士盔甲娃娃來保護小孩子。</li>
+                            <li>🛀 <strong class="text-sky-900">香噴噴菖蒲浴：</strong> 把菖蒲葉放進浴缸，泡一個熱呼呼的香草澡。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-emerald-50 p-5 rounded-2xl border-2 border-emerald-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-emerald-800 text-lg flex items-center gap-2">🍙 肚子咕嚕嚕美食</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🍃 <strong class="text-emerald-900">抱抱柏餅：</strong> 白白軟軟的麻糬包著紅豆沙，外面裹一層「柏樹葉」。柏樹的舊葉子在嫩芽長出來前絕不會掉落，代表爸爸媽媽守護孩子、代代相傳！</li>
+                            <li>🥢 <strong class="text-emerald-900">細長御粽：</strong> 關西地區的粽子是長長的尖錐形，裡面什麼肉都沒包，是甜甜的白色葛粉糕喔！</li>
                         </ul>
                     </div>
                     <div class="space-y-4">
-                        <h4 class="font-bold text-amber-700 text-lg flex items-center gap-2">🍙 節令美食</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>關東主流——柏餅 (Kashiwa-mochi)：</strong> 用上新粉（米粉）做成外皮，內包紅豆沙或味噌餡，外面裹上一層柏樹葉。因為柏葉在長出新芽前舊葉不會脫落，因此具有「子孫繁衍、代代相傳」的吉祥寓意。</li>
-                            <li><strong>關西主流——御粽 (Chimaki)：</strong> 與華人粽不同，日式粽通常是用笹葉（竹葉）包裹的「白色葛粉糕或年糕」，外型呈現細長錐形，味道清甜，不帶任何肉餡。</li>
-                        </ul>
+                        <h4 class="font-black text-pink-600 text-lg flex items-center gap-2">📸 端午相簿</h4>
+                        <div class="bg-slate-100 border-8 border-white shadow-lg rounded-xl -rotate-3 p-2 text-center text-xs font-bold text-slate-500">
+                            <img src="https://images.unsplash.com/photo-1542640244-7e672d6cef21?auto=format&fit=crop&w=400&q=80" alt="日本鯉魚旗" class="w-full h-40 object-cover rounded-lg mb-2">
+                            風中飛舞的繽紛鯉魚旗！
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- 8. KOREA -->
-            <div id="content-kr" class="tab-content p-6 md:p-8">
-                <div class="flex items-center gap-3 border-b pb-4 mb-6">
-                    <span class="text-4xl">🇰🇷</span>
+            <div id="content-kr" class="tab-content">
+                <div class="flex items-center gap-3 border-b-4 border-amber-200 pb-4 mb-6">
+                    <span class="text-4xl md:text-5xl">🇰🇷</span>
                     <div>
-                        <h2 class="text-2xl font-bold text-slate-900">韓國 (South Korea) <span class="text-sm bg-blue-100 text-blue-800 py-1 px-2 rounded-full ml-2">🌐 世界文化遺產</span></h2>
-                        <p class="text-slate-500 text-sm">注意：通稱為「江陵端午祭」，內涵為祭祀山神與鄉土神靈</p>
+                        <h2 class="text-2xl md:text-3xl font-black text-teal-800">韓國的故事 <span class="text-xs bg-blue-400 text-white font-extrabold py-1 px-3 rounded-full ml-2">👑 世界遺產寶庫</span></h2>
+                        <p class="text-amber-600 font-bold text-xs md:text-sm">用菖蒲水洗出亮麗長髮，吃有車輪圖案的青草年糕！</p>
                     </div>
                 </div>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="space-y-4">
-                        <h4 class="font-bold text-emerald-800 text-lg flex items-center gap-2">🚣‍♂️ 傳統與習俗活動</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>盛大薩滿巫術祭祀：</strong> 包含盛大的祭神儀式、假面舞劇（官奴假面劇）以及傳統農樂遊行，非單純紀念屈原。</li>
-                            <li><strong>菖蒲水洗頭：</strong> 女性在當天會採集菖蒲並煮成菖蒲水用來洗頭，民間深信這能讓頭髮變得烏黑亮麗、防止掉髮與頭皮屑。</li>
-                            <li><strong>民俗體育競技：</strong> 男子進行傳統的摔跤（Ssirum）大賽，女子則進行盪鞦韆比賽，熱鬧非凡。</li>
-                            
+                <div class="grid md:grid-cols-3 gap-8 items-start">
+                    <div class="bg-sky-50 p-5 rounded-2xl border-2 border-sky-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-sky-800 text-lg flex items-center gap-2">🚣‍♂️ 熱鬧好玩的活動</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>💆‍♀️ <strong class="text-sky-900">菖蒲水洗頭：</strong> 女生這天會採集香香的菖蒲葉去煮水洗頭髮，洗完後頭髮亮晶晶，不會長頭皮屑！</li>
+                            <li>🤼‍♂️ <strong class="text-sky-900">盪鞦韆與摔角：</strong> 女生在大樹下比誰盪鞦韆盪得最高，男生聚在一起大力摔角比力氣！</li>
+                        </ul>
+                    </div>
+                    <div class="bg-emerald-50 p-5 rounded-2xl border-2 border-emerald-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-emerald-800 text-lg flex items-center gap-2">🍙 肚子咕嚕嚕美食</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🚗 <strong class="text-emerald-900">滾滾車輪餅：</strong> 用艾草做成綠色的香Q年糕，上面用模具印出古代車輪的花紋，祝福生活像輪子一樣順順往前滾。</li>
+                            <li>🥤 <strong class="text-emerald-900">酸甜宮廷醍醐湯：</strong> 用中藥烏梅和冰塊做成的酸甜飲料，是古代國王中暑時的最愛。</li>
                         </ul>
                     </div>
                     <div class="space-y-4">
-                        <h4 class="font-bold text-amber-700 text-lg flex items-center gap-2">🍙 節令美食</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>車輪餅 (Suritteok)：</strong> 將新鮮艾草或山牛蒡葉拌入米粉中揉成麵團，使用帶有車輪圖案的木模壓製而成的綠色年糕。車輪圖案寓意生活如同輪子般順遂、滾滾向前。</li>
-                            <li><strong>醍醐湯 (Daehotang)：</strong> 由烏梅、砂仁、白檀香等多種中藥材熬製而成的冰鎮清涼飲料，在古代是宮廷內專門賜給大臣的夏日消暑極品。</li>
-                            <li><strong>山牛蒡蒸糕：</strong> 端午節會食用特製的「山牛蒡蒸糕」（수리취떡），這是一種用山牛蒡葉製作的傳統糕點。</li>
-                        </ul>
+                        <h4 class="font-black text-pink-600 text-lg flex items-center gap-2">📸 端午相簿</h4>
+                        <div class="bg-slate-100 border-8 border-white shadow-lg rounded-xl rotate-2 p-2 text-center text-xs font-bold text-slate-500">
+                            <img src="https://images.unsplash.com/photo-1533630714235-f1227503005b?auto=format&fit=crop&w=400&q=80" alt="韓國傳統" class="w-full h-40 object-cover rounded-lg mb-2">
+                            好玩的傳統江陵端午祭！
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- 9. VIETNAM -->
-            <div id="content-vn" class="tab-content p-6 md:p-8">
-                <div class="flex items-center gap-3 border-b pb-4 mb-6">
-                    <span class="text-4xl">🇻🇳</span>
+            <div id="content-vn" class="tab-content">
+                <div class="flex items-center gap-3 border-b-4 border-amber-200 pb-4 mb-6">
+                    <span class="text-4xl md:text-5xl">🇻🇳</span>
                     <div>
-                        <h2 class="text-2xl font-bold text-slate-900">越南 (Vietnam) <span class="text-sm bg-amber-100 text-amber-800 py-1 px-2 rounded-full ml-2">🐛 殺蟲節</span></h2>
-                        <p class="text-slate-500 text-sm">注意：當地傳統主題為「殺蟲節 (Tết Giết Sâu Bọ)」</p>
+                        <h2 class="text-2xl md:text-3xl font-black text-teal-800">越南的故事 <span class="text-xs bg-amber-400 text-slate-800 font-extrabold py-1 px-3 rounded-full ml-2">🐛 神秘殺蟲節</span></h2>
+                        <p class="text-amber-600 font-bold text-xs md:text-sm">早起大作戰！空腹吃糯米酒釀把寄生蟲「醉倒」！</p>
                     </div>
                 </div>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="space-y-4">
-                        <h4 class="font-bold text-emerald-800 text-lg flex items-center gap-2">🚣‍♂️ 傳統與習俗活動</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>清晨「殺蟲」大作戰：</strong> 五月初五正值季節交替、害蟲與疾病好發期。人們深信要在清晨一早起床立刻進食特定「驅蟲食物」，才能消滅體內的寄生蟲與病氣。</li>
-                            <li><strong>採摘百草藥：</strong> 中午十二點，人們會到野外採摘各種植物草藥，曬乾後保存起來，做為未來一整年泡茶治病的良藥。</li>
-                            <li><strong>指甲花驅邪：</strong> 部分鄉村保留用指甲花為年幼孩童塗抹手指甲與腳指甲的習慣，用以辟邪。</li>
+                <div class="grid md:grid-cols-3 gap-8 items-start">
+                    <div class="bg-sky-50 p-5 rounded-2xl border-2 border-sky-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-sky-800 text-lg flex items-center gap-2">🚣‍♂️ 熱鬧好玩的活動</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🐛 <strong class="text-sky-900">體內大殺蟲：</strong> 越南人不划龍舟，這天是「殺蟲節」！因為換季容易生病，大家要吃特殊的食物把體內壞蟲蟲趕走。</li>
+                            <li>🌱 <strong class="text-sky-900">中午採草藥：</strong> 中午12點大家會去摘野草曬乾，聽說這時候的草藥治病最靈驗。</li>
                         </ul>
                     </div>
-                    <div class="space-y-4">
-                        <h4 class="font-bold text-amber-700 text-lg flex items-center gap-2">🍙 節令美食</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
-                            <li><strong>北部方形粽（Bánh chưng）：</strong> 外觀呈方形，象徵「大地」。以洗淨的芭蕉葉包覆，內餡為糯米、綠豆仁與肥瘦相間的豬肉。煮熟後切塊食用。</li>
-                            <li><strong>南部圓筒粽（Bánh tét）：</strong> 外觀呈長條圓筒狀，又稱「枕頭粽」。除了與北部相似的鹹肉口味外，也有包入香蕉或紅豆的甜粽。</li>
-                            <li><strong>糯米酒釀：（rượu nếp cái）</strong> 道帶有酒味、甜味，能夠感受酒的辛辣感，不會喝酒的人吃了會醉！</li>
-                            <li><strong>乾湯圓（bánh trôi）</strong> 內餡包有紅糖塊，煮熟撈起來，將水分瀝乾後，還會撒上白芝麻，口感吃起來像是麻糬。</li>
+                    <div class="bg-emerald-50 p-5 rounded-2xl border-2 border-emerald-200 shadow-sm space-y-3">
+                        <h4 class="font-black text-emerald-800 text-lg flex items-center gap-2">🍙 肚子咕嚕嚕美食</h4>
+                        <ul class="space-y-2 text-slate-700 font-medium text-sm">
+                            <li>🍾 <strong class="text-emerald-900">甜酒釀（rượu nếp cái）：</strong> 早上起床第一件事，就是空腹吃一口甜甜的發酵酒釀，聽說能把體內的小肚子蟲蟲通通醉死！</li>
+                            <li>⚪ <strong class="text-emerald-900">乾湯圓（bánh trôi：</strong> 內餡包有紅糖塊，煮熟撈起來，將水分瀝乾後，還會撒上白芝麻，口感吃起來像是麻糬。</li>
+                            <li>🟩 <strong class="text-emerald-900">北部方形粽（Bánh chưng）：</strong> 外觀呈方形，象徵「大地」。以洗淨的芭蕉葉包覆，內餡為糯米、綠豆仁與肥瘦相間的豬肉。煮熟後切塊食用。</li>
+                            <li>🟢 <strong class="text-emerald-900">南部圓筒粽（Bánh tét）：</strong> 外觀呈長條圓筒狀，又稱「枕頭粽」。除了與北部相似的鹹肉口味外，也有包入香蕉或紅豆的甜粽。</li
                         </ul>
                     </div>
                 </div>
@@ -336,36 +380,35 @@
 
         </div>
 
-        <!-- Kahoot Section Box -->
-        <section id="kahoot-section" class="mt-12 bg-gradient-to-br from-indigo-900 to-purple-800 text-white rounded-2xl p-6 md:p-8 shadow-xl">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <!-- 遊戲大區塊 -->
+        <section id="kahoot-section" class="mt-12 bg-gradient-to-br from-purple-600 to-indigo-700 text-white rounded-[35px] p-6 md:p-10 shadow-2xl relative overflow-hidden border-4 border-purple-300/30">
+            <div class="absolute -top-6 -left-6 text-7xl opacity-10">🎮</div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 relative z-10">
                 <div class="space-y-2 text-center md:text-left">
-                    <span class="bg-indigo-600 text-indigo-100 text-xs uppercase tracking-wider font-extrabold px-3 py-1 rounded-full">課堂現場互動</span>
-                    <h2 class="text-2xl font-bold md:text-3xl">🎯 準備好進入 Kahoot! 終極對決了嗎？</h2>
-                    <p class="text-indigo-200 text-sm">請確保你已經看完了上面所有國家的文化寶藏，答案都在裡面喔！</p>
+                    <span class="bg-yellow-400 text-purple-900 text-xs font-black uppercase tracking-wider px-4 py-1.5 rounded-full shadow-sm">FINAL STAGE</span>
+                    <h2 class="text-3xl font-black md:text-4xl drop-shadow-md">🎯 準備好了嗎？全班 Kahoot! 終極大對決！</h2>
+                    <p class="text-purple-100 font-medium text-sm md:text-base">剛剛看過的小故事裡面，躲著所有考題的祕密密碼喔！</p>
                 </div>
-                <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
-                    <a href="https://kahoot.it" target="_blank" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold px-8 py-4 rounded-xl text-center shadow-md transition duration-150">
-                        點我開啟 Kahoot! 作答網頁
-                    </a>
-                </div>
+                <a href="https://kahoot.it" target="_blank" class="bg-yellow-400 hover:bg-yellow-300 text-purple-950 font-black text-lg px-10 py-5 rounded-2xl text-center shadow-lg transition duration-200 transform hover:scale-105 border-b-4 border-yellow-600 w-full md:w-auto">
+                    🚀 馬上加入對決！
+                </a>
             </div>
 
-            <!-- Quiz Questions Preview for Students -->
-            <div class="mt-8 border-t border-indigo-700/50 pt-6">
-                <h4 class="text-indigo-200 font-bold mb-4 text-sm tracking-wide uppercase">💡 知識預習快報（考題搶先看）：</h4>
-                <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs text-indigo-100">
-                    <div class="bg-indigo-950/40 p-3 rounded-lg border border-indigo-700/30">
-                        <p class="font-semibold text-amber-300">📌 立蛋傳說</p>
-                        <p class="mt-1">台灣在端午節的哪一個時間立蛋，傳說能帶來整年好運？</p>
+            <!-- 考題小報 -->
+            <div class="mt-8 border-t-2 border-purple-500/40 pt-6">
+                <h4 class="text-yellow-300 font-black mb-4 text-sm tracking-widest flex items-center gap-1">👀 秘密考題大洩漏：</h4>
+                <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs font-bold text-purple-50">
+                    <div class="bg-purple-950/40 p-4 rounded-xl border border-purple-400/20 shadow-inner">
+                        <p class="text-yellow-200 text-sm mb-1">🥚 幸運立蛋</p>
+                        <p class="font-medium text-purple-200">台灣人在端午節的哪一個神奇時間點把蛋立起來，可以幸運一整年？</p>
                     </div>
-                    <div class="bg-indigo-950/40 p-3 rounded-lg border border-indigo-700/30">
-                        <p class="font-semibold text-amber-300">📌 藍色粽子</p>
-                        <p class="mt-1">新馬一帶的「娘惹粽」是使用哪種植物把米染成漂亮的藍白色？</p>
+                    <div class="bg-purple-950/40 p-4 rounded-xl border border-purple-400/20 shadow-inner">
+                        <p class="text-yellow-200 text-sm mb-1">🦋 藍色的米？</p>
+                        <p class="font-medium text-purple-200">新加坡和馬來西亞的娘惹粽，是用什麼神奇的大自然花朵把米染成夢幻藍色的？</p>
                     </div>
-                    <div class="bg-indigo-950/40 p-3 rounded-lg border border-indigo-700/30">
-                        <p class="font-semibold text-amber-300">📌 菖蒲洗頭</p>
-                        <p class="mt-1">哪一個國家的女性在端午祭會用菖蒲水洗頭，讓頭髮烏黑亮麗？</p>
+                    <div class="bg-purple-950/40 p-4 rounded-xl border border-purple-400/20 shadow-inner">
+                        <p class="text-yellow-200 text-sm mb-1">🐛 肚子殺蟲</p>
+                        <p class="font-medium text-purple-200">越南小朋友在端午節大清早空腹吃什麼，可以把體內的瞌睡蟲和壞蟲蟲醉死？</p>
                     </div>
                 </div>
             </div>
@@ -373,38 +416,30 @@
 
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-400 text-center py-6 mt-12 border-t border-slate-800 text-xs">
-        <p>© 2026 亞洲端午節慶文化與地理學習網 ｜ 專為國中小跨文化教學設計</p>
+    <!-- 頁尾 -->
+    <footer class="bg-teal-900 text-teal-200 text-center py-6 mt-12 text-xs font-bold">
+        <p>🎏 亞洲端午節慶文化與地理學習樂園 ｜ 祝全天下小朋友端午安康、平安長大 🎏</p>
     </footer>
 
-    <!-- Tab Switching JavaScript Logics -->
+    <!-- 分頁切換程式碼 -->
     <script>
         function switchTab(countryCode) {
-            // 1. Hide all tab contents
             const contents = document.querySelectorAll('.tab-content');
-            contents.forEach(content => {
-                content.classList.remove('active');
-            });
+            contents.forEach(c => c.classList.remove('active'));
 
-            // 2. Reset all tab buttons styling back to inactive white state
             const buttons = document.querySelectorAll('.tab-btn');
-            buttons.forEach(btn => {
-                btn.classList.remove('bg-emerald-700', 'text-white', 'border-b-4', 'border-emerald-900');
-                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'hover:bg-slate-50');
+            buttons.forEach(b => {
+                b.classList.remove('bg-emerald-500', 'text-white', 'border-b-4', 'border-emerald-700', 'scale-105');
+                b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200', 'hover:bg-amber-100');
             });
 
-            // 3. Show current active country content
             const activeContent = document.getElementById('content-' + countryCode);
-            if(activeContent) {
-                activeContent.classList.add('active');
-            }
+            if(activeContent) activeContent.classList.add('active');
 
-            // 4. Apply active emerald style to the clicked button
             const activeBtn = document.getElementById('btn-' + countryCode);
             if(activeBtn) {
-                activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'hover:bg-slate-50');
-                activeBtn.classList.add('bg-emerald-700', 'text-white', 'border-b-4', 'border-emerald-900');
+                activeBtn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200', 'hover:bg-amber-100');
+                activeBtn.classList.add('bg-emerald-500', 'text-white', 'border-b-4', 'border-emerald-700', 'scale-105');
             }
         }
     </script>
